@@ -78,7 +78,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;margin:0}
       <circle cx="110" cy="124" r="74" fill="#0d1a15"/>
       <circle cx="110" cy="124" r="74" fill="url(#shine)"/>
       <rect x="62" y="108" width="96" height="40" rx="8" fill="#000" stroke="#ff5900" stroke-width="3"/>
-      <text x="110" y="138" text-anchor="middle" font-family="Orbitron,monospace" font-weight="900" font-size="26" fill="#ff5900">0:15</text>
+      <text x="110" y="138" text-anchor="middle" font-family="Orbitron,monospace" font-weight="900" font-size="26" fill="#ff5900">0:18</text>
       <defs><radialGradient id="shine" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
     </svg>
     <div class="logo">¡BOOM!</div>
@@ -86,7 +86,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;margin:0}
   </div>
   <ul class="how">
     <li><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#ff5900"/><path d="M11 13l16 12M11 25l16-12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span><b>12 bombas, 3 rondas.</b> Cada respuesta es un cable: corta el que vaya contigo.</span></li>
-    <li><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#fcd100"/><path d="M19 10v9l6 4" stroke="#004230" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span><b>El reloj aprieta.</b> 15, 12 y 10 segundos. Si explota, esa no cuenta.</span></li>
+    <li><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#fcd100"/><path d="M19 10v9l6 4" stroke="#004230" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span><b>El reloj aprieta.</b> 18 segundos por bomba. Si explota, esa no cuenta.</span></li>
     <li><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#3fe0a0"/><path d="M12 19l5 5 9-10" stroke="#004230" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg><span><b>No hay respuestas malas.</b> Al final descubres tu familia profesional.</span></li>
   </ul>
   <label class="name">Tu nombre (opcional)<input id="nm" maxlength="18" autocomplete="off" placeholder="Para el cartel final"></label>
@@ -146,7 +146,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;margin:0}
       <circle id="ringBg" cx="110" cy="132" r="80" fill="none" stroke="#ffffff18" stroke-width="7"/>
       <circle id="ring" cx="110" cy="132" r="80" fill="none" stroke="#fcd100" stroke-width="7" stroke-linecap="round" transform="rotate(-90 110 132)" stroke-dasharray="502.65" stroke-dashoffset="0"/>
       <rect x="58" y="114" width="104" height="44" rx="9" fill="#000" stroke="#ff5900" stroke-width="3"/>
-      <text id="clock" class="lcd" x="110" y="146" text-anchor="middle" font-size="28" fill="#ff5900">0:15</text>
+      <text id="clock" class="lcd" x="110" y="146" text-anchor="middle" font-size="28" fill="#ff5900">0:18</text>
       <g id="leds"><circle cx="86" cy="174" r="5" fill="#2a3a33"/><circle cx="110" cy="174" r="5" fill="#2a3a33"/><circle cx="134" cy="174" r="5" fill="#2a3a33"/></g>
     </svg>
   </div>
@@ -256,10 +256,10 @@ const FAM={
 };
 const KEYS=['san','com','ele','ins','adm'];
 const ROUNDS=[
- {n:'Ronda 1',t:'Calentamiento',s:15,from:0},
- {n:'Ronda 2',t:'Se calienta la cosa',s:12,from:4},
- {n:'Ronda 3',t:'Bomba final',s:10,from:8},
- {n:'El bote',t:'La última bomba',s:10,from:11}
+ {n:'Ronda 1',t:'Calentamiento',s:18,from:0},
+ {n:'Ronda 2',t:'Se calienta la cosa',s:18,from:4},
+ {n:'Ronda 3',t:'Bomba final',s:18,from:8},
+ {n:'El bote',t:'La última bomba',s:18,from:11}
 ];
 const Q=[
  {q:'Tu sábado perfecto es…',o:[['san','Hacer de voluntario en una carrera solidaria'],['com','Montar un puesto y vender lo que sea'],['ele','Desmontar un aparato para ver cómo funciona'],['ins','Arreglarle la bici o la moto a un colega']]},
@@ -352,7 +352,7 @@ new ResizeObserver(bulbs).observe($('bulbs'));
 $('play').onclick=()=>{ctx();S=fresh();S.name=$('nm').value.trim().slice(0,18);SFX.whoosh();show('game');startQ()};
 
 /* ---------- Cortinilla ---------- */
-function roundCard(r,cb){const R=ROUNDS[r];$('rcN').textContent=R.n.toUpperCase();$('rcT').textContent=R.t;$('rcS').textContent=r===3?'Desempata y suma el último punto · 10 segundos':`Bombas de ${R.s} segundos`;
+function roundCard(r,cb){const R=ROUNDS[r];$('rcN').textContent=R.n.toUpperCase();$('rcT').textContent=R.t;$('rcS').textContent=r===3?'Desempata y suma el último punto · 18 segundos':`Bombas de ${R.s} segundos`;
  if(RM){cb();return}
  SFX.whoosh();const tl=G.timeline({onComplete:cb});
  tl.set('#roundCard',{autoAlpha:1,clipPath:'circle(0% at 50% 50%)'})
